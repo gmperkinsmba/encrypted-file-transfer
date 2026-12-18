@@ -56,6 +56,9 @@ def main() -> int:
         command.extend(("--add-data", f"{OWNER_MARKER}:."))
         command.extend(("--distpath", str(build_root / "dist"), str(ROOT / "desktop.py")))
         subprocess.run(command, cwd=ROOT, check=True)
+        from sign_local_app import sign_local_app
+
+        sign_local_app(build_root / "dist" / f"{APP_NAME}.app", BUNDLE_ID)
         destination = ROOT / "dist" / f"{APP_NAME}.app"
         destination.parent.mkdir(exist_ok=True)
         if destination.exists():

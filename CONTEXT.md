@@ -33,3 +33,7 @@ Recipients check delivered bytes before the sender removes the encrypted relay c
 - `server.make_server(port=0, data_dir=...)` binds directly to numeric `127.0.0.1`, validates exact Host and Origin boundaries, and uses an in-memory same-origin request token.
 - Browser request bodies have strict size limits. The server serves only the fixed app files and explicit API routes.
 - A desktop host owns backend startup and shutdown. The manual Python server is only a local preview path.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.

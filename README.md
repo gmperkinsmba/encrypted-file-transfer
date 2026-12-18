@@ -78,3 +78,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 The `cryptography` dependency is distributed under Apache-2.0 OR BSD-3-Clause terms. Original Encrypted File Transfer code is MIT licensed; see `LICENSE`.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.teleport`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.
